@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis XV Años - Sharon Melissa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --silver: #E2E2E2;
+            --royal-blue: #004080;
+            --navy-bright: #0059b3;
+            --deep-bg: #001a33;
+        }
+        body {
+            background-color: #000a1a;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            color: white;
+        }
+        .font-cursive { font-family: 'Great Vibes', cursive; }
+        .font-serif { font-family: 'Cinzel', serif; }
+
+        /* Fondo animado de destellos constantes */
+        .sparkles-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .sparkle {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0;
+            animation: twinkle var(--duration) infinite;
+            box-shadow: 0 0 6px 2px rgba(255, 255, 255, 0.6);
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; transform: scale(0) translateY(0); }
+            50% { opacity: 0.9; transform: scale(1.3) translateY(-20px); }
+        }
+
+        /* Estilo Bola de Disco */
+        .disco-ball {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: url('https://img.icons8.com/color/96/disco-ball.png');
+            background-size: contain;
+            z-index: 20;
+            filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.5));
+            animation: rotateBall 10s linear infinite;
+        }
+        .ball-left { top: -20px; left: -20px; }
+        .ball-right { top: -20px; right: -20px; }
+
+        @keyframes rotateBall {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Animación del sobre */
+        #envelope {
+            transition: transform 1.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 1s ease-in-out;
+            background: radial-gradient(circle at center, var(--navy-bright) 0%, var(--deep-bg) 100%);
+            z-index: 100;
+        }
+        .envelope-open {
+            transform: translateY(-120vh) scale(0.9);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Sello de cera plateado premium */
+        .wax-seal {
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, #ffffff 0%, #bdc3c7 40%, #7f8c8d 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2c3e50;
+            font-size: 2.5rem;
+            box-shadow: 0 0 30px rgba(226, 226, 226, 0.6), inset 0 0 15px rgba(255,255,255,0.9);
+            cursor: pointer;
+            position: relative;
+            z-index: 110;
+            border: 3px solid #ecf0f1;
+            transition: all 0.5s ease;
+        }
+        .wax-seal:hover { transform: scale(1.15) rotate(10deg); box-shadow: 0 0 40px rgba(255, 255, 255, 0.8); }
+
+        /* Tarjeta Estilo Premium Azul/Plata */
+        .card-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: linear-gradient(180deg, var(--deep-bg) 0%, #000a1a 100%);
+            box-shadow: 0 0 80px rgba(0, 64, 128, 0.6);
+            border: 5px solid var(--silver);
+            position: relative;
+            overflow: hidden;
+            z-index: 10;
+        }
+        
+        .card-container::before {
+            content: "";
+            position: absolute;
+            top: 12px; left: 12px; right: 12px; bottom: 12px;
+            border: 1px solid rgba(226, 226, 226, 0.3);
+            pointer-events: none;
+        }
+
+        /* Countdown */
+        .timer-box {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 12px;
+            border-radius: 6px;
+            min-width: 70px;
+            border: 1px solid rgba(226, 226, 226, 0.2);
+        }
+
+        .text-silver { color: var(--silver); }
+        .music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 200;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(5px);
+            padding: 10px;
+            border-radius: 50%;
+            border: 1px solid var(--silver);
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="p-0 m-0">
+
+    <!-- Música de Fondo -->
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="musicBtn" class="music-control hidden" onclick="toggleMusic()">
+        <svg id="musicIcon" class="w-6 h-6 text-silver" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+        </svg>
+    </div>
+
+    <!-- SOBRE DE BIENVENIDA -->
+    <div id="envelope" class="fixed inset-0 flex flex-col items-center justify-center px-6 text-center">
+        <div class="sparkles-container" id="envelope-sparkles"></div>
+        <div class="disco-ball ball-left"></div>
+        <div class="disco-ball ball-right"></div>
+        
+        <div class="mb-12 relative z-10">
+            <p class="font-serif text-silver text-sm tracking-[0.5em] mb-4 uppercase">Invitación Especial</p>
+            <h2 class="font-serif text-4xl text-white tracking-[0.2em] mb-2 uppercase drop-shadow-lg font-bold">Mis 15 Años</h2>
+            <div class="h-[2px] w-48 bg-gradient-to-r from-transparent via-silver to-transparent mx-auto mb-6"></div>
+            <p class="text-white italic font-light text-lg">Toca el sello para descubrir la magia</p>
+        </div>
+        <div class="wax-seal font-cursive" onclick="openEnvelope()">SM</div>
+        <div class="mt-12 relative z-10">
+            <p class="font-serif text-2xl tracking-[0.5em] text-silver drop-shadow-md">SHARON MELISSA</p>
+        </div>
+    </div>
+
+    <!-- CONTENIDO DE LA INVITACIÓN -->
+    <main id="main-content" class="min-h-screen py-10 px-4 flex items-center justify-center relative">
+        <div class="card-container opacity-0 transition-opacity duration-1000" id="invitation-card">
+            
+            <div class="sparkles-container" id="card-sparkles"></div>
+
+            <div class="disco-ball ball-left" style="width: 60px; height: 60px;"></div>
+            <div class="disco-ball ball-right" style="width: 60px; height: 60px;"></div>
+
+            <!-- Encabezado -->
+            <div class="relative p-10 text-center border-b border-white/10 z-10">
+                <div class="text-silver text-[11px] font-serif mb-6 tracking-[0.5em] opacity-80 uppercase font-bold">Mis Quince Años</div>
+                <h1 class="font-cursive text-7xl text-white mb-8 drop-shadow-[0_4px_15px_rgba(255,255,255,0.4)]">Sharon Melissa</h1>
+                
+                <div class="px-4">
+                    <p class="text-white italic text-md leading-relaxed font-light">
+                        "Hoy mi vida se viste de gala y mi corazón de alegría. 
+                        Agradezco a Dios por este hermoso camino que comienzo a recorrer 
+                        y me encantaría que me acompañes en esta noche mágica e inolvidable."
+                    </p>
+                </div>
+            </div>
+
+            <!-- Cuenta Regresiva -->
+            <div class="bg-white/5 p-8 text-center border-b border-white/10 z-10 relative backdrop-blur-sm">
+                <p class="text-[10px] uppercase tracking-[0.3em] mb-6 font-semibold text-silver">Comienza la magia en:</p>
+                <div class="flex justify-center space-x-4 text-white">
+                    <div class="timer-box">
+                        <span id="days" class="text-2xl block font-light">00</span>
+                        <div class="text-[9px] text-silver uppercase tracking-widest opacity-60">Días</div>
+                    </div>
+                    <div class="timer-box">
+                        <span id="hours" class="text-2xl block font-light">00</span>
+                        <div class="text-[9px] text-silver uppercase tracking-widest opacity-60">Hrs</div>
+                    </div>
+                    <div class="timer-box">
+                        <span id="minutes" class="text-2xl block font-light">00</span>
+                        <div class="text-[9px] text-silver uppercase tracking-widest opacity-60">Min</div>
+                    </div>
+                    <div class="timer-box">
+                        <span id="seconds" class="text-2xl block font-light text-silver">00</span>
+                        <div class="text-[9px] text-silver uppercase tracking-widest opacity-60">Seg</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detalles -->
+            <div class="p-10 space-y-12 text-center z-10 relative">
+                <!-- Fecha -->
+                <div class="flex flex-col items-center">
+                    <div class="text-silver mb-4">
+                        <svg class="w-8 h-8 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                    </div>
+                    <h3 class="font-serif text-lg mb-2 tracking-[0.2em] text-silver uppercase">Cuándo</h3>
+                    <p class="text-white text-2xl font-light uppercase">28 DE MARZO, 2026</p>
+                    <p class="text-silver font-bold mt-2 text-xl tracking-widest">8:00 PM</p>
+                </div>
+
+                <!-- Lugar -->
+                <div class="flex flex-col items-center">
+                    <div class="text-silver mb-4">
+                        <svg class="w-8 h-8 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    </div>
+                    <h3 class="font-serif text-lg mb-2 tracking-[0.2em] text-silver uppercase">Lugar</h3>
+                    <p class="text-white text-lg font-light">Calle 86 # 12a 49</p>
+                    <p class="text-silver/80 text-md italic mb-6">Barrio Ciudad Modesto</p>
+                    <button onclick="window.open('https://www.google.com/maps/search/?api=1&query=Calle+86+12a+49+Ciudad+Modesto')" class="border border-silver text-silver px-10 py-3 rounded-full text-[10px] tracking-[0.3em] hover:bg-white hover:text-navy transition duration-500 uppercase font-bold">Ver Mapa</button>
+                </div>
+
+                <!-- Lluvia de Sobres -->
+                <div class="flex flex-col items-center py-6 border-t border-b border-white/5">
+                    <div class="text-silver mb-4">
+                        <svg class="w-8 h-8 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-lg mb-2 tracking-[0.2em] text-silver uppercase">Lluvia de Sobres</h3>
+                    <p class="text-white text-md font-light px-6">Para mí, el mejor regalo es tu presencia, pero si deseas obsequiarme un detalle, este podrá ser entregado en efectivo el día del evento.</p>
+                </div>
+
+                <!-- Confirmación -->
+                <div class="pt-6 pb-4">
+                    <h3 class="font-serif text-lg mb-4 tracking-[0.2em] text-silver uppercase">Confirmación</h3>
+                    <p class="text-xs text-white mb-8 font-light px-6">Tu presencia es mi mayor regalo. Por favor confirma tu asistencia al número oficial.</p>
+                    <button onclick="confirmarWhatsApp()" class="inline-flex items-center bg-silver text-[#000a1a] px-10 py-4 rounded-full font-bold text-[11px] tracking-[0.2em] hover:bg-white transition shadow-2xl shadow-white/20">
+                        CONFIRMAR POR WHATSAPP
+                    </button>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="bg-black/50 p-8 text-center text-silver/60 text-[10px] tracking-[0.3em] uppercase z-10 relative">
+                <p class="font-bold text-silver mb-1">Código de Vestimenta: Gala / Formal</p>
+                <p class="text-[9px] normal-case italic text-white/70 mb-4 tracking-normal">⚠️ Favor no vestir de color Azul Petróleo</p>
+                <div class="w-16 h-[1px] bg-silver/20 mx-auto my-3"></div>
+                <p class="text-[8px]">© 2026 - Sharon Melissa Quince</p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function createSparkles(elementId, count) {
+            const container = document.getElementById(elementId);
+            if(!container) return;
+            for (let i = 0; i < count; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                const size = (Math.random() * 4 + 1);
+                sparkle.style.width = size + 'px';
+                sparkle.style.height = size + 'px';
+                sparkle.style.setProperty('--duration', (Math.random() * 3 + 1.5) + 's');
+                sparkle.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(sparkle);
+            }
+        }
+
+        createSparkles('envelope-sparkles', 80);
+        createSparkles('card-sparkles', 100);
+
+        const music = document.getElementById('bgMusic');
+        const musicBtn = document.getElementById('musicBtn');
+
+        function openEnvelope() {
+            const envelope = document.getElementById('envelope');
+            const card = document.getElementById('invitation-card');
+            
+            music.play().catch(e => console.log("Audio play blocked by browser"));
+            musicBtn.classList.remove('hidden');
+
+            envelope.classList.add('envelope-open');
+            setTimeout(() => {
+                card.classList.replace('opacity-0', 'opacity-100');
+                envelope.style.display = 'none';
+            }, 1200);
+        }
+
+        function toggleMusic() {
+            if (music.paused) {
+                music.play();
+                document.getElementById('musicIcon').style.opacity = "1";
+            } else {
+                music.pause();
+                document.getElementById('musicIcon').style.opacity = "0.5";
+            }
+        }
+
+        function confirmarWhatsApp() {
+            const numero = "573205435085"; 
+            const mensaje = encodeURIComponent("¡Hola Sharon Melissa! Confirmo con muchísima alegría mi asistencia a tu fiesta este 28 de marzo. ¡Nos vemos pronto!");
+            window.open(`https://wa.me/${numero}?text=${mensaje}`, '_blank');
+        }
+
+        const targetDate = new Date("March 28, 2026 20:00:00").getTime();
+
+        const timer = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = (d < 10 && d >= 0) ? "0" + d : (d < 0 ? "00" : d);
+            document.getElementById("hours").innerText = (h < 10 && h >= 0) ? "0" + h : (h < 0 ? "00" : h);
+            document.getElementById("minutes").innerText = (m < 10 && m >= 0) ? "0" + m : (m < 0 ? "00" : m);
+            document.getElementById("seconds").innerText = (s < 10 && s >= 0) ? "0" + s : (s < 0 ? "00" : s);
+
+            if (distance < 0) {
+                clearInterval(timer);
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
